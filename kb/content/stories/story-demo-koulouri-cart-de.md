@@ -12,7 +12,8 @@ language: de
 source: FICTIONAL demo story, German translation of story-demo-koulouri-cart; not a real person or business
 consent: not applicable, fictional
 fictional: yes
-status: draft
+status: verified
+verified_note: demo only; fictional content checked for internal consistency, not real-world facts
 ---
 Stavros verkauft seit zweiundzwanzig Jahren Koulouri vom selben blauen Wagen am Hafen. Vor ihm schob sein Vater den Wagen. Er war aus Thessaloniki nach Piräus gekommen, mit einem Sack Sesam und einem Bäckerrezept.
 

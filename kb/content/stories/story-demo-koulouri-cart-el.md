@@ -12,7 +12,8 @@ language: el
 source: FICTIONAL demo story, Greek translation of story-demo-koulouri-cart; not a real person or business
 consent: not applicable, fictional
 fictional: yes
-status: draft
+status: verified
+verified_note: demo only; fictional content checked for internal consistency, not real-world facts
 ---
 Ο Σταύρος πουλάει κουλούρια από το ίδιο μπλε καρότσι κοντά στο λιμάνι εδώ και είκοσι δύο χρόνια. Πριν από αυτόν, το καρότσι το έσπρωχνε ο πατέρας του, που ήρθε στον Πειραιά από τη Θεσσαλονίκη με ένα σακί σουσάμι και μια συνταγή φούρνου.
 

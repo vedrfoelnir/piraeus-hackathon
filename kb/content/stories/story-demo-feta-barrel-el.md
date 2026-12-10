@@ -11,7 +11,8 @@ language: el
 source: FICTIONAL demo story, Greek translation of story-demo-feta-barrel; not a real person or business
 consent: not applicable, fictional
 fictional: yes
-status: draft
+status: verified
+verified_note: demo only; fictional content checked for internal consistency, not real-world facts
 ---
 Η Μαρία έχει ένα στενό τυροπωλείο στην άκρη της Κεντρικής Αγοράς του Πειραιά, από εκείνα τα μαγαζιά που τα μυρίζεις πριν τα δεις. Το άνοιξε ο παππούς της το 1968 και πουλούσε τυριά από τις στάνες των ξαδέρφων του στα βουνά της Ηπείρου.
 

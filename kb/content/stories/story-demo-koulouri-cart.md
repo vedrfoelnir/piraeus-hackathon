@@ -11,7 +11,8 @@ language: en
 source: FICTIONAL demo story, based on the maker interview sheet; not a real person or business
 consent: not applicable, fictional
 fictional: yes
-status: draft
+status: verified
+verified_note: demo only; fictional content checked for internal consistency, not real-world facts
 ---
 Stavros has sold koulouri from the same blue cart near the port for twenty-two years. His father pushed the cart before him, after moving to Piraeus from Thessaloniki with a sack of sesame seeds and a bakery recipe.
 

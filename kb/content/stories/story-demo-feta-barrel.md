@@ -10,7 +10,8 @@ language: en
 source: FICTIONAL demo story, based on the maker interview sheet; not a real person or business
 consent: not applicable, fictional
 fictional: yes
-status: draft
+status: verified
+verified_note: demo only; fictional content checked for internal consistency, not real-world facts
 ---
 Maria runs a narrow cheese shop at the edge of the Piraeus Central Market, the kind of place you smell before you see. Her grandfather opened it in 1968, selling cheese from his cousins' sheep farms in the mountains of Epirus.
 

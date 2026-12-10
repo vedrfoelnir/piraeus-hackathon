@@ -11,7 +11,8 @@ language: de
 source: FICTIONAL demo story, German translation of story-demo-feta-barrel; not a real person or business
 consent: not applicable, fictional
 fictional: yes
-status: draft
+status: verified
+verified_note: demo only; fictional content checked for internal consistency, not real-world facts
 ---
 Maria führt einen schmalen Käseladen am Rand der Zentralen Markthalle von Piräus, einen dieser Läden, die man riecht, bevor man sie sieht. Ihr Großvater eröffnete ihn 1968 und verkaufte Käse von den Schaffarmen seiner Cousins in den Bergen von Epirus.
 
