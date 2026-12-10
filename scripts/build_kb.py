@@ -36,6 +36,25 @@ def parse(path):
     return meta, m.group(2).strip()
 
 
+LABELS = {
+    "en": {"foods": "Foods", "dietary": "Dietary", "where": "Where to find it",
+           "also": "Also mentioned", "walk": "walk from cruise terminal A", "open": "open"},
+    "el": {"foods": "Τρόφιμα", "dietary": "Διατροφικά", "where": "Πού θα το βρείτε",
+           "also": "Αναφέρεται επίσης", "walk": "με τα πόδια από τον σταθμό κρουαζιέρας A", "open": "ωράριο"},
+    "de": {"foods": "Lebensmittel", "dietary": "Ernährung", "where": "Wo zu finden",
+           "also": "Ebenfalls erwähnt", "walk": "zu Fuß vom Kreuzfahrtterminal A", "open": "geöffnet"},
+}
+
+
+def split_ids(value):
+    return [v.strip() for v in value.split(",") if v.strip()]
+
+
+def where(place, L=LABELS["en"]):
+    return (f"{place['name']}, {place['address']}, {place.get('walk_from_terminal_a')} {L['walk']}, "
+            f"{L['open']} {place['opening_hours']}")
+
+
 def check(path, meta, body, place_ids):
     problems, warnings = [], []
     if meta is None:
@@ -50,6 +69,8 @@ def check(path, meta, body, place_ids):
         problems.append("still contains REPLACE placeholders")
     if meta.get("id") and path.stem != meta["id"]:
         problems.append(f"file name should be {meta['id']}.md")
+    if meta.get("fictional", "no").lower() == "yes":
+        warnings.append("FICTIONAL demo content: never publish to a live agent")
     n = len(body.split())
     lo, hi = WORDS[kind]
     if not lo <= n <= hi:
@@ -58,6 +79,11 @@ def check(path, meta, body, place_ids):
         warnings.append("body has URLs, bullets or tables; these read badly aloud")
     if kind == "story" and meta.get("business_id") not in place_ids and meta.get("business_id") != "none":
         warnings.append(f"business_id {meta.get('business_id')} has no place file")
+    for rid in split_ids(meta.get("related_places", "")):
+        if rid not in place_ids:
+            warnings.append(f"related_places {rid} has no place file")
+    if meta.get("translation_of") and not (path.parent / f"{meta['translation_of']}.md").exists():
+        warnings.append(f"translation_of {meta['translation_of']} not found")
     if kind == "place":
         try:
             age = (dt.date.today() - dt.date.fromisoformat(meta["last_verified"])).days
@@ -88,11 +114,16 @@ def render(meta, body, places):
             lines.append("Their products are also sold in the ship's shop.")
         return "\n".join(lines) + "\n"
     head = f"# {meta['title']}"
-    tail = [f"Foods: {meta['foods']}."]
+    L = LABELS.get(meta.get("language", "en"), LABELS["en"])
+    tail = [f"{L['foods']}: {meta['foods']}."]
+    if meta.get("dietary"):
+        tail.append(f"{L['dietary']}: {meta['dietary']}.")
     place = places.get(meta.get("business_id"))
     if place:
-        tail.append(f"Where to find it: {place['name']}, {place['address']} "
-                    f"({place.get('walk_from_terminal_a')} walk from cruise terminal A).")
+        tail.append(f"{L['where']}: {where(place, L)}.")
+    for rid in split_ids(meta.get("related_places", "")):
+        if rid in places:
+            tail.append(f"{L['also']}: {where(places[rid], L)}.")
     return f"{head}\n\n{body}\n\n" + "\n".join(tail) + "\n"
 
 

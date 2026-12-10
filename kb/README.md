@@ -20,6 +20,8 @@ Rule: **one subject per file**. Short focused files retrieve far better than one
 2. Fill in the header fields and write the body.
    - Write the body to be **heard**: short sentences, no tables, no bullet lists, no URLs.
    - Put the subject's name in the first sentence (helps retrieval).
+   - If a story mentions another business, list its place id in `related_places`;
+     the build adds that place's address, walking time and hours to the story.
    - End stories with one concrete next step ("Ask for…", "It's a 6-minute walk from…").
 3. Mark the file `status: verified` only when the facts are checked with the business
    and consent for use is recorded.

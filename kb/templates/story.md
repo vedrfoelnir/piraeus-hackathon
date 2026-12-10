@@ -3,6 +3,7 @@ id: story-REPLACE
 type: story
 title: REPLACE
 business_id: place-REPLACE
+related_places: place-REPLACE (optional, comma-separated places the story mentions; delete line if none)
 foods: REPLACE, REPLACE
 dietary: REPLACE
 neighbourhood: REPLACE
